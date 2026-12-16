@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Maha Naukri Maharashtra jobs information portal"><title>MAHA NAUKRI</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--orange:#f5a623;--bg:#f4f7fb;--ink:#172b4d;--muted:#65758b;--line:#e1e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}a{color:var(--blue)}
+header{background:var(--navy);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:white;text-decoration:none}.logo span{color:#ffc04d}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:45px 5%}.hero h1{font-size:clamp(30px,5vw,46px);margin:10px 0}.hero p{color:#dceaf6}
+.search{display:flex;max-width:700px;background:white;border-radius:9px;padding:6px;gap:6px}.search input{border:0;outline:0;padding:12px;flex:1;min-width:0}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:bold}.primary{background:var(--orange)}.blue{background:var(--blue);color:white}.light{background:#eaf2fa;color:var(--blue)}
+.wrap{max-width:1100px;margin:26px auto;padding:0 18px}.notice,.panel,.stat,.job{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.notice{background:#fff7e6;border-color:#f2d08c;color:#684b13;font-size:13px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat b{display:block;color:var(--blue);font-size:22px}.stat span{font-size:13px;color:var(--muted)}
+h2{font-size:22px}.cats{display:flex;gap:8px;flex-wrap:wrap}.cat{background:white;border:1px solid var(--line);border-radius:22px}.cat.active,.cat:hover{background:var(--blue);color:white}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.job h3{margin:10px 0}.job p,.panel p{color:var(--muted);font-size:14px;line-height:1.6}.tag{display:inline-block;background:#eaf3fc;color:#15558a;border-radius:20px;padding:5px 9px;font-size:11px}
+.meta{font-size:12px;color:var(--muted);margin:10px 0}.empty{display:none;background:white;padding:20px;border-radius:9px}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:22px}.links{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.links a{background:#f2f7fc;padding:10px;border-radius:8px;text-decoration:none;font-size:13px}
+.ad{border:1px dashed #aab8c7;color:#8291a3;text-align:center;padding:15px;margin:22px 0;border-radius:9px;font-size:12px}
+footer{margin-top:35px;background:var(--navy);color:#dce7f1;padding:28px 5%;font-size:13px;line-height:1.6}
+.modalbg{display:none;position:fixed;inset:0;background:#06182bcc;align-items:center;justify-content:center;padding:15px;z-index:5}.modal{background:white;border-radius:12px;padding:20px;max-width:650px;width:100%;max-height:90vh;overflow:auto}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;font-weight:bold}.field input,.field select,.field textarea{padding:10px;border:1px solid #cbd5e1;border-radius:7px}.field textarea{min-height:70px}.warning{background:#fff7e6;padding:10px;border-radius:8px;font-size:12px;line-height:1.5}
+@media(max-width:650px){.stats,.jobs,.grid2{grid-template-columns:1fr}.search button{padding:9px}nav{gap:10px}}
+</style></head><body>
+<header><a class="logo" href="#">MAHA <span>NAUKRI</span></a><nav><a href="#jobs">Latest Jobs</a><a href="#categories">Categories</a><a href="#results">Results</a><a href="#about">About</a></nav></header>
+<section class="hero"><div style="max-width:1100px;margin:auto"><small style="color:#ffd17a">MAHARASHTRA CAREER PORTAL</small><h1>सरकारी नौकरी की तैयारी,<br>अब एक ही जगह।</h1><p>भर्ती, परीक्षा, रिजल्ट और एडमिट कार्ड की जानकारी खोजें।</p><div class="search"><input id="q" placeholder="Police, MPSC, Talathi खोजें..."><button class="primary" onclick="render()">खोजें</button></div></div></section>
+<main class="wrap"><div class="notice"><b>महत्वपूर्ण:</b> यह स्वतंत्र जानकारी पोर्टल है, सरकारी वेबसाइट नहीं। नीचे के लिंक आधिकारिक पोर्टल हैं; इन्हें live vacancy की घोषणा न समझें। आवेदन से पहले मूल अधिसूचना जाँचें।</div>
+<div class="stats"><div class="stat"><b id="count">0</b><span>सूचना कार्ड</span></div><div class="stat"><b>6+</b><span>भर्ती श्रेणियाँ</span></div><div class="stat"><b>Free</b><span>जानकारी और तैयारी</span></div></div>
+<h2 id="categories">नौकरी की श्रेणियाँ</h2><div id="cats" class="cats"><button class="cat active" data-c="सभी">सभी</button><button class="cat" data-c="Police">Police Bharti</button><button class="cat" data-c="MPSC">MPSC</button><button class="cat" data-c="Talathi">Talathi</button><button class="cat" data-c="ZP">ZP Bharti</button><button class="cat" data-c="Railway">Railway</button><button class="cat" data-c="SSC">SSC</button></div>
+<div class="row" id="jobs"><h2>Latest Job Updates</h2><button class="blue" onclick="openAdmin()">Admin Dashboard</button></div><div id="cards" class="jobs"></div><div id="empty" class="empty">कोई जानकारी नहीं मिली।</div>
+<div class="ad">Advertisement space — AdSense approval मिलने के बाद ही ad code लगाएँ।</div>
+<div class="grid2"><section class="panel" id="results"><h2>Results & Admit Cards</h2><p>रिजल्ट और एडमिट कार्ड के लिए विभाग की आधिकारिक वेबसाइट पर जाएँ।</p><div class="links"><a href="https://mpsc.gov.in/" target="_blank">MPSC Official ↗</a><a href="https://www.mahapolice.gov.in/" target="_blank">Maharashtra Police ↗</a><a href="https://ssc.gov.in/" target="_blank">SSC Official ↗</a><a href="https://www.rrbapply.gov.in/" target="_blank">Railway RRB ↗</a></div></section>
+<aside class="panel"><h2>Official Websites</h2><p><a href="https://www.maharashtra.gov.in/" target="_blank">Maharashtra Government</a></p><p><a href="https://mahabhumi.gov.in/" target="_blank">Mahabhumi</a></p><p><a href="https://mpsc.gov.in/" target="_blank">MPSC</a></p></aside></div>
+<section class="panel" id="about" style="margin-top:15px"><h2>About & Disclaimer</h2><p>MAHA NAUKRI नौकरी खोजने वालों तक उपयोगी जानकारी पहुँचाने का स्वतंत्र पोर्टल है। यह किसी सरकारी विभाग से संबद्ध नहीं है। भर्ती की तारीख, पात्रता, फीस और आवेदन लिंक आधिकारिक नोटिफिकेशन से सत्यापित करें।</p></section>
+</main><footer><b>MAHA NAUKRI</b><br>Independent job information portal. Privacy Policy, Terms और Contact पेज वास्तविक जानकारी जोड़कर प्रकाशित करें।</footer>
+
+<div class="modalbg" id="admin"><div class="modal"><div class="row"><h2>Admin Dashboard</h2><button onclick="closeAdmin()">✕</button></div>
+<div class="warning">डेमो चेतावनी: PIN और पोस्ट केवल इस ब्राउज़र में सेव होते हैं। यह सुरक्षित admin system नहीं है और अन्य visitors को पोस्ट नहीं दिखेंगी। सार्वजनिक वेबसाइट के लिए backend/database और secure authentication जरूरी हैं।</div>
+<div class="field"><label>Demo PIN (2468)</label><input id="pin" type="password"></div><button class="blue" onclick="login()">Login</button><div id="adminArea" style="display:none">
+<h3>नई जानकारी जोड़ें</h3><form id="jobForm">
+<div class="field"><label>Job Title *</label><input name="title" required></div>
+<div class="field"><label>Category</label><select name="category"><option>Police</option><option>MPSC</option><option>Talathi</option><option>ZP</option><option>Railway</option><option>SSC</option><option>Other</option></select></div>
+<div class="field"><label>Last Date</label><input name="date" placeholder="आधिकारिक तारीख या Not announced"></div>
+<div class="field"><label>Location</label><input name="location" placeholder="Maharashtra"></div>
+<div class="field"><label>Description</label><textarea name="desc"></textarea></div>
+<div class="field"><label>Official URL</label><input name="url" type="url" placeholder="https://..."></div>
+<button class="blue" type="submit">इस ब्राउज़र में सेव करें</button></form><h3>Custom posts</h3><div id="adminList"></div></div></div></div>
+<div class="modalbg" id="detail"><div class="modal"><div class="row"><h2 id="dtitle">Details</h2><button onclick="document.getElementById('detail').style.display='none'">✕</button></div><div id="dbody"></div></div></div>
+<script>
+const base=[
+{id:'a',title:'Police Bharti — Official Updates',category:'Police',date:'Official website देखें',location:'Maharashtra',desc:'महाराष्ट्र पुलिस भर्ती की अधिसूचना और अपडेट के लिए आधिकारिक पोर्टल देखें। यह live vacancy listing नहीं है।',url:'https://www.mahapolice.gov.in/'},
+{id:'b',title:'MPSC — Recruitment & Exam Updates',category:'MPSC',date:'Official website देखें',location:'Maharashtra',desc:'MPSC भर्ती, परीक्षा कार्यक्रम और परिणाम की जानकारी आधिकारिक वेबसाइट पर देखें।',url:'https://mpsc.gov.in/'},
+{id:'c',title:'Talathi — Recruitment Information',category:'Talathi',date:'Official website देखें',location:'Maharashtra',desc:'Talathi और भूमि अभिलेख संबंधी सूचना के लिए आधिकारिक पोर्टल देखें।',url:'https://mahabhumi.gov.in/'},
+{id:'d',title:'Railway — Recruitment Updates',category:'Railway',date:'Official website देखें',location:'India',desc:'रेलवे भर्ती और आवेदन के लिए आधिकारिक RRB पोर्टल देखें।',url:'https://www.rrbapply.gov.in/'},
+{id:'e',title:'SSC — Recruitment Updates',category:'SSC',date:'Official website देखें',location:'India',desc:'SSC भर्ती और परीक्षा सूचना के लिए आधिकारिक वेबसाइट देखें।',url:'https://ssc.gov.in/'},
+{id:'f',title:'Zilla Parishad — Official Updates',category:'ZP',date:'Official website देखें',location:'Maharashtra',desc:'जिला परिषद से जुड़ी सरकारी सूचना महाराष्ट्र सरकार के पोर्टल पर देखें।',url:'https://www.maharashtra.gov.in/'}];
+let category='सभी';const readPosts=()=>{try{return JSON.parse(localStorage.getItem('mn_posts')||'[]')}catch(e){return []}};
+const all=()=>base.concat(readPosts());
+const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){let q=document.getElementById('q').value.toLowerCase();let list=all().filter(x=>(category==='सभी'||x.category===category)&&[x.title,x.category,x.desc,x.location].join(' ').toLowerCase().includes(q));document.getElementById('cards').innerHTML=list.map(x=>`<article class="job"><span class="tag">${safe(x.category)}</span><h3>${safe(x.title)}</h3><p>${safe(x.desc)}</p><div class="meta">स्थान: ${safe(x.location)} · अंतिम तारीख: ${safe(x.date)}</div><button class="light" onclick="details('${safe(x.id)}')">Details</button> <a class="blue" style="display:inline-block;padding:10px;border-radius:8px;color:white;text-decoration:none;font-size:13px" href="${safe(x.url)}" target="_blank" rel="noopener">Official Link ↗</a></article>`).join('');document.getElementById('empty').style.display=list.length?'none':'block';document.getElementById('count').textContent=all().length}
+function details(id){let x=all().find(a=>a.id===id);if(!x)return;document.getElementById('dtitle').textContent=x.title;document.getElementById('dbody').innerHTML=`<p>${safe(x.desc)}</p><p><b>Category:</b> ${safe(x.category)}</p><p><b>Last date:</b> ${safe(x.date)}</p><p><b>Location:</b> ${safe(x.location)}</p><p>सभी विवरण आधिकारिक नोटिफिकेशन से जाँचें।</p><a href="${safe(x.url)}" target="_blank" rel="noopener">Official website ↗</a>`;document.getElementById('detail').style.display='flex'}
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.c;render()});
+document.getElementById('q').addEventListener('input',render);
+function openAdmin(){document.getElementById('admin').style.display='flex'}function closeAdmin(){document.getElementById('admin').style.display='none'}
+function login(){if(document.getElementById('pin').value!=='2468'){alert('Demo PIN गलत है');return}document.getElementById('adminArea').style.display='block';adminList()}
+function adminList(){let p=readPosts();document.getElementById('adminList').innerHTML=p.map(x=>`<p>${safe(x.title)} <button onclick="del('${x.id}')">Delete</button></p>`).join('')||'कोई custom post नहीं।'}
+document.getElementById('jobForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),url=f.get('url').trim();if(url&&!/^https?:\/\//i.test(url)){alert('Valid http/https URL डालें');return}let p=readPosts();p.unshift({id:'p'+Date.now(),title:f.get('title'),category:f.get('category'),date:f.get('date')||'Not provided',location:f.get('location')||'Not provided',desc:f.get('desc')||'Official notification देखें।',url:url||'#'});localStorage.setItem('mn_posts',JSON.stringify(p));e.target.reset();render();adminList();alert('इस ब्राउज़र में सेव हुआ। इंटरनेट पर publish नहीं हुआ।')};
+function del(id){localStorage.setItem('mn_posts',JSON.stringify(readPosts().filter(x=>x.id!==id)));render();adminList()}
+render();
+</script></body></html>
